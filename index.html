@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c0b10">
+    <meta name="description" content="DevForge IDE — Evrensel geliştirme ortamı.">
+    <title>DevForge — Geliştirmenin Yeni Hali</title>
+    <link rel="icon" href="assets/devforge_logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="ambient"></div>
+    <div class="mouse-glow" id="mouseGlow"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="#" class="brand">
+                <img src="assets/devforge_logo.png" alt="DevForge">
+                <span>DevForge</span>
+            </a>
+
+            <button class="mobile-menu" id="menuButton"
+                    aria-label="Menüyü aç"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#features">Özellikler</a>
+                <a href="#studios">Stüdyolar</a>
+                <a href="#updates">Güncellemeler</a>
+                <a href="#requirements">Sistem Gereksinimleri</a>
+            </div>
+
+            <a href="#download" class="nav-download">
+                İndir
+                <span>↓</span>
+            </a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-grid"></div>
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+
+            <div class="hero-content">
+
+                <div class="version-pill hero-animate">
+                    <span class="version-dot"></span>
+                    DevForge 0.9.14
+                    <span class="version-divider"></span>
+                    Yeni sürüm
+                </div>
+
+                <h1 class="hero-animate">
+                    Hayal et.<br>
+                    <span class="gradient-text">Geliştir. Üret.</span>
+                </h1>
+
+                <p class="hero-description hero-animate">
+                    Kod yazmaktan uygulama geliştirmeye,
+                    web tasarımından oyun geliştirmeye.
+                    İhtiyacın olan araçlar tek bir geliştirme ortamında.
+                </p>
+
+                <div class="hero-actions hero-animate">
+
+                    <a href="#download" class="button primary-button">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2 3.5L10.5 2.3V11H2ZM12 2.1L22 0.7V11H12ZM2 12.5H10.5V21.2L2 20ZM12 12.5H22V23L12 21.4Z"/>
+                        </svg>
+                        Windows için İndir
+                    </a>
+
+                    <a href="#features" class="button secondary-button">
+                        DevForge'u Keşfet
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+                <div class="hero-meta hero-animate">
+                    Windows 10 / 11 · 64-bit · Bağımsız uygulama
+                </div>
+
+            </div>
+
+            <div class="preview-container reveal">
+
+                <div class="preview-glow"></div>
+
+                <div class="app-preview">
+
+                    <div class="preview-titlebar">
+                        <div class="window-controls">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="preview-title">
+                            DevForge IDE
+                        </div>
+
+                        <div class="preview-version">
+                            v0.9.14
+                        </div>
+                    </div>
+
+                    <img
+                        src="assets/screenshot.png"
+                        alt="DevForge IDE arayüzü"
+                        id="appScreenshot"
+                    >
+
+                    <div class="preview-fallback" id="previewFallback" hidden>
+                        <img src="assets/devforge_logo.png" alt="">
+                        <h2>DevForge IDE</h2>
+                        <p>Yeni nesil geliştirme deneyimi.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="technology-strip reveal">
+            <span>PYTHON</span>
+            <span>JAVASCRIPT</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>DART</span>
+            <span>JSON</span>
+        </section>
+
+        <section class="section" id="features">
+
+            <div class="section-heading reveal">
+                <div class="eyebrow">GELİŞTİRME DENEYİMİ</div>
+
+                <h2>Kod yazmanın <span>ötesinde.</span></h2>
+
+                <p>
+                    Geliştirme sürecini kolaylaştıran araçlarla
+                    projelerine odaklan.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon">&lt;/&gt;</div>
+                    <h3>Akıllı Kod Editörü</h3>
+                    <p>
+                        Sözdizimi renklendirme, kod önerileri,
+                        minimap ve çoklu dosya sekmeleri.
+                    </p>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon">⌘</div>
+                    <h3>Entegre Terminal</h3>
+                    <p>
+                        Komutlarını doğrudan geliştirme ortamında
+                        çalıştır ve çıktılarını takip et.
+                    </p>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon">✓</div>
+                    <h3>Akıllı Hata Analizi</h3>
+                    <p>
+                        Kod hatalarını, uyarıları ve desteklenen
+                        otomatik düzeltmeleri tek panelde gör.
+                    </p>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon">▤</div>
+                    <h3>Proje Yönetimi</h3>
+                    <p>
+                        Dosyalarını düzenle, klasörler arasında
+                        sürükleyerek taşı ve projelerini yönet.
+                    </p>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon">↻</div>
+                    <h3>Otomatik Kaydetme</h3>
+                    <p>
+                        Kod değişikliklerini otomatik kaydet
+                        ve geliştirmeye kesintisiz devam et.
+                    </p>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon">⌁</div>
+                    <h3>Performans İzleme</h3>
+                    <p>
+                        İşlemci ve bellek kullanımını
+                        geliştirme ortamından takip et.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="section studios-section" id="studios">
+
+            <div class="section-heading reveal">
+                <div class="eyebrow">DEVFORGE STUDIOS</div>
+                <h2>Bir IDE. <span>Dört stüdyo.</span></h2>
+                <p>Farklı geliştirme süreçleri için özel araçlar.</p>
+            </div>
+
+            <div class="studio-grid">
+
+                <article class="studio-card mobile-studio reveal">
+
+                    <div class="studio-art">
+                        <div class="phone-art">
+                            <div class="phone-camera"></div>
+                            <div class="phone-screen">
+                                <div class="phone-apps">
+                                    <i></i><i></i><i></i>
+                                    <i></i><i></i><i></i>
+                                    <i></i><i></i><i></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="studio-content">
+                        <span class="studio-label">MOBİL GELİŞTİRME</span>
+                        <h3>Mobile Studio</h3>
+                        <p>
+                            Android cihazlarını ve emülatörlerini
+                            doğrudan DevForge içerisinden görüntüle.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="studio-card web-studio reveal">
+
+                    <div class="studio-art">
+                        <div class="browser-art">
+                            <div class="browser-top">
+                                <i></i><i></i><i></i>
+                            </div>
+                            <div class="browser-body">
+                                <div class="browser-sidebar"></div>
+                                <div class="browser-content">
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="studio-content">
+                        <span class="studio-label">WEB GELİŞTİRME</span>
+                        <h3>Web Studio</h3>
+                        <p>
+                            Chromium tabanlı canlı önizleme,
+                            yerel sunucu ve responsive tasarım araçları.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="studio-card build-studio reveal">
+
+                    <div class="studio-art">
+                        <div class="build-art">
+                            <div class="build-symbol">⬡</div>
+                            <div class="build-line"></div>
+                            <div class="build-line short"></div>
+                            <div class="build-progress">
+                                <span></span>
+                            </div>
+                            <div class="build-status">BUILD SUCCESSFUL</div>
+                        </div>
+                    </div>
+
+                    <div class="studio-content">
+                        <span class="studio-label">DERLEME VE DAĞITIM</span>
+                        <h3>Build Studio</h3>
+                        <p>
+                            EXE, APK, AAB ve diğer desteklenen
+                            çıktıları tek panelden oluştur.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="studio-card game-studio reveal">
+
+                    <div class="studio-art">
+                        <div class="game-grid"></div>
+                        <div class="game-cube">
+                            <div class="cube-front"></div>
+                            <div class="cube-top"></div>
+                            <div class="cube-side"></div>
+                        </div>
+                    </div>
+
+                    <div class="studio-content">
+                        <span class="studio-label">OYUN GELİŞTİRME</span>
+                        <h3>Game Studio</h3>
+                        <p>
+                            2D sahneler oluştur, fizik sistemlerini
+                            incele ve prototiplerini geliştir.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="section" id="updates">
+
+            <div class="section-heading reveal">
+                <div class="eyebrow">SÜRÜM GEÇMİŞİ</div>
+                <h2>Sürekli <span>gelişiyoruz.</span></h2>
+                <p>DevForge'un en son yeniliklerini keşfet.</p>
+            </div>
+
+            <div class="changelog">
+
+                <article class="release reveal">
+                    <div class="release-marker"></div>
+                    <div class="release-version">
+                        v0.9.14
+                        <span class="latest-label">Güncel</span>
+                    </div>
+                    <h3>Branding & File Management</h3>
+                    <p>
+                        Yeni DevForge logosu, uygulama simgesi
+                        ve sürükle-bırak dosya taşıma sistemi.
+                    </p>
+                </article>
+
+                <article class="release reveal">
+                    <div class="release-marker"></div>
+                    <div class="release-version">v0.9.13</div>
+                    <h3>Empty Editor</h3>
+                    <p>
+                        Yenilenen boş editör ekranı ve
+                        hızlı erişim klavye kısayolları.
+                    </p>
+                </article>
+
+                <article class="release reveal">
+                    <div class="release-marker"></div>
+                    <div class="release-version">v0.9.12</div>
+                    <h3>Interface Cleanup</h3>
+                    <p>
+                        Sadeleştirilen arayüz ve yerel
+                        yapay zekâ panelinin kaldırılması.
+                    </p>
+                </article>
+
+                <article class="release reveal">
+                    <div class="release-marker"></div>
+                    <div class="release-version">v0.9.11</div>
+                    <h3>File Icon System</h3>
+                    <p>
+                        Dosya türlerine özel renkli simgeler
+                        ve geliştirilmiş proje gezgini.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="section" id="requirements">
+
+            <div class="section-heading reveal">
+                <div class="eyebrow">UYUMLULUK</div>
+                <h2>Sistem <span>gereksinimleri.</span></h2>
+                <p>Windows bilgisayarın için geliştirilmiş bir IDE.</p>
+            </div>
+
+            <div class="requirements-card reveal">
+
+                <div class="requirement-row">
+                    <span>İşletim sistemi</span>
+                    <strong>Windows 10 / 11</strong>
+                </div>
+
+                <div class="requirement-row">
+                    <span>Mimari</span>
+                    <strong>64-bit</strong>
+                </div>
+
+                <div class="requirement-row">
+                    <span>Önerilen bellek</span>
+                    <strong>8 GB RAM</strong>
+                </div>
+
+                <div class="requirement-row">
+                    <span>Python kurulumu</span>
+                    <strong>IDE için gerekli değil</strong>
+                </div>
+
+                <div class="requirement-row">
+                    <span>Arayüz</span>
+                    <strong>PySide6 / Qt</strong>
+                </div>
+
+                <p class="requirements-note">
+                    Flutter, Android SDK, Git ve Node.js gibi
+                    harici geliştirme araçları, ilgili özellikler
+                    için ayrıca gerekebilir. Bellek önerisi
+                    henüz kapsamlı performans testleriyle doğrulanmamıştır.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="download-section" id="download">
+
+            <div class="download-glow"></div>
+
+            <div class="download-content reveal">
+
+                <img src="assets/devforge_logo.png"
+                     alt="DevForge"
+                     class="download-logo">
+
+                <h2>Bir sonraki projen<br>
+                    <span class="gradient-text">burada başlıyor.</span>
+                </h2>
+
+                <p>DevForge IDE ile geliştirmeye başla.</p>
+
+                <button class="button primary-button large-button"
+                        id="downloadButton">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M2 3.5L10.5 2.3V11H2ZM12 2.1L22 0.7V11H12ZM2 12.5H10.5V21.2L2 20ZM12 12.5H22V23L12 21.4Z"/>
+                    </svg>
+                    Windows için İndir
+                </button>
+
+                <div class="download-meta">
+                    v0.9.14 · Windows x64
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-inner">
+
+            <a href="#" class="brand">
+                <img src="assets/devforge_logo.png" alt="">
+                <span>DevForge</span>
+            </a>
+
+            <p>© <span id="year">2026</span> DevForge.</p>
+
+            <a href="#home">Yukarı dön ↑</a>
+
+        </div>
+
+    </footer>
+
+    <div class="toast" id="toast" role="status">
+        <div class="toast-icon">i</div>
+        <div>
+            <strong>DevForge</strong>
+            <p id="toastMessage"></p>
+        </div>
+        <button id="closeToast" aria-label="Kapat">×</button>
+    </div>
+
+</body>
+</html>
