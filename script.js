@@ -8,12 +8,33 @@ document.documentElement.classList.add("js-enabled");
 // ==========================================
 
 const RELEASE = {
+
     version: "0.9.14",
 
-    downloadURL:
-        "https://github.com/isikeren318-tech/DevForge/releases/download/v0.9.14/DevForge-0.9.14-Windows-x64.zip",
+    windows: {
 
-    fileName: "DevForge-0.9.14-Windows-x64.zip"
+        name: "Windows x64",
+
+        downloadURL:
+            "https://github.com/isikeren318-tech/DevForge/releases/download/v0.9.14/DevForge-0.9.14-Windows-x64.zip",
+
+        fileName:
+            "DevForge-0.9.14-Windows-x64.zip"
+
+    },
+
+    macos: {
+
+        name: "macOS ARM64 Beta",
+
+        downloadURL:
+            "https://github.com/isikeren318-tech/DevForge/releases/download/v0.9.14/DevForge-macOS-ARM64-Beta.zip",
+
+        fileName:
+            "DevForge-macOS-ARM64-Beta.zip"
+
+    }
+
 };
 
 const reducedMotion = window.matchMedia(
@@ -25,11 +46,14 @@ const reducedMotion = window.matchMedia(
 // SCROLL REVEAL
 // ==========================================
 
-const revealElements = document.querySelectorAll(".reveal");
+const revealElements = document.querySelectorAll(
+    ".reveal"
+);
 
 if ("IntersectionObserver" in window && !reducedMotion) {
 
     const revealObserver = new IntersectionObserver(
+
         (entries, observer) => {
 
             entries.forEach(entry => {
@@ -49,6 +73,7 @@ if ("IntersectionObserver" in window && !reducedMotion) {
         {
             threshold: 0.08
         }
+
     );
 
     revealElements.forEach(element => {
@@ -73,7 +98,7 @@ if ("IntersectionObserver" in window && !reducedMotion) {
 // ==========================================
 
 document.querySelectorAll(
-    ".feature-grid, .studio-grid"
+    ".feature-grid, .studio-grid, .platform-grid"
 ).forEach(grid => {
 
     Array.from(grid.children).forEach((card, index) => {
@@ -152,10 +177,12 @@ if (
 
 
 // ==========================================
-// FEATURE CARD LIGHT EFFECT
+// CARD LIGHT EFFECT
 // ==========================================
 
-document.querySelectorAll(".feature-card").forEach(card => {
+document.querySelectorAll(
+    ".feature-card, .platform-card"
+).forEach(card => {
 
     card.addEventListener("pointermove", event => {
 
@@ -196,13 +223,21 @@ function updateScroll() {
         ? (scrollTop / scrollHeight) * 100
         : 0;
 
-    scrollProgress.style.width =
-        `${Math.min(100, Math.max(0, percentage))}%`;
+    if (scrollProgress) {
 
-    header.classList.toggle(
-        "scrolled",
-        scrollTop > 20
-    );
+        scrollProgress.style.width =
+            `${Math.min(100, Math.max(0, percentage))}%`;
+
+    }
+
+    if (header) {
+
+        header.classList.toggle(
+            "scrolled",
+            scrollTop > 20
+        );
+
+    }
 
     updateActiveNavigation();
 
@@ -234,13 +269,23 @@ const navigationLinks = document.querySelectorAll(
 );
 
 const sections = Array.from(navigationLinks)
+
     .map(link => {
 
-        return document.querySelector(
-            link.getAttribute("href")
+        const href = link.getAttribute("href");
+
+        if (!href || !href.startsWith("#")) {
+
+            return null;
+
+        }
+
+        return document.getElementById(
+            href.substring(1)
         );
 
     })
+
     .filter(Boolean);
 
 function updateActiveNavigation() {
@@ -262,9 +307,12 @@ function updateActiveNavigation() {
     navigationLinks.forEach(link => {
 
         link.classList.toggle(
+
             "active",
+
             link.getAttribute("href") ===
                 `#${activeSection}`
+
         );
 
     });
@@ -278,11 +326,21 @@ updateScroll();
 // MOBILE NAVIGATION
 // ==========================================
 
-const menuButton = document.getElementById("menuButton");
+const menuButton = document.getElementById(
+    "menuButton"
+);
 
-const navLinks = document.getElementById("navLinks");
+const navLinks = document.getElementById(
+    "navLinks"
+);
 
 function closeMenu() {
+
+    if (!menuButton || !navLinks) {
+
+        return;
+
+    }
 
     navLinks.classList.remove("open");
 
@@ -295,47 +353,58 @@ function closeMenu() {
 
 }
 
-menuButton.addEventListener("click", () => {
+if (menuButton && navLinks) {
 
-    const isOpen = navLinks.classList.toggle("open");
+    menuButton.addEventListener("click", () => {
 
-    menuButton.textContent = isOpen ? "×" : "☰";
+        const isOpen = navLinks.classList.toggle(
+            "open"
+        );
 
-    menuButton.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-    );
+        menuButton.textContent = isOpen
+            ? "×"
+            : "☰";
 
-});
+        menuButton.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
 
-navigationLinks.forEach(link => {
+    });
 
-    link.addEventListener("click", closeMenu);
+    navigationLinks.forEach(link => {
 
-});
+        link.addEventListener(
+            "click",
+            closeMenu
+        );
 
-document.addEventListener("keydown", event => {
+    });
 
-    if (event.key === "Escape") {
+    document.addEventListener("keydown", event => {
 
-        closeMenu();
+        if (event.key === "Escape") {
 
-    }
+            closeMenu();
 
-});
+        }
 
-document.addEventListener("click", event => {
+    });
 
-    if (
-        !navLinks.contains(event.target) &&
-        !menuButton.contains(event.target)
-    ) {
+    document.addEventListener("click", event => {
 
-        closeMenu();
+        if (
+            !navLinks.contains(event.target) &&
+            !menuButton.contains(event.target)
+        ) {
 
-    }
+            closeMenu();
 
-});
+        }
+
+    });
+
+}
 
 
 // ==========================================
@@ -352,23 +421,35 @@ const previewFallback = document.getElementById(
 
 function showPreviewFallback() {
 
-    screenshot.hidden = true;
+    if (screenshot) {
 
-    previewFallback.hidden = false;
+        screenshot.hidden = true;
+
+    }
+
+    if (previewFallback) {
+
+        previewFallback.hidden = false;
+
+    }
 
 }
 
-screenshot.addEventListener(
-    "error",
-    showPreviewFallback
-);
+if (screenshot) {
 
-if (
-    screenshot.complete &&
-    screenshot.naturalWidth === 0
-) {
+    screenshot.addEventListener(
+        "error",
+        showPreviewFallback
+    );
 
-    showPreviewFallback();
+    if (
+        screenshot.complete &&
+        screenshot.naturalWidth === 0
+    ) {
+
+        showPreviewFallback();
+
+    }
 
 }
 
@@ -391,6 +472,12 @@ let toastTimeout = null;
 
 function showToast(message) {
 
+    if (!toast || !toastMessage) {
+
+        return;
+
+    }
+
     clearTimeout(toastTimeout);
 
     toastMessage.textContent = message;
@@ -405,22 +492,127 @@ function showToast(message) {
 
 }
 
-closeToast.addEventListener("click", () => {
+if (closeToast && toast) {
 
-    clearTimeout(toastTimeout);
+    closeToast.addEventListener("click", () => {
 
-    toast.classList.remove("show");
+        clearTimeout(toastTimeout);
 
-});
+        toast.classList.remove("show");
+
+    });
+
+}
+
+
+// ==========================================
+// OPERATING SYSTEM DETECTION
+// ==========================================
+
+function detectOperatingSystem() {
+
+    const platform = (
+        navigator.userAgentData?.platform ||
+        navigator.platform ||
+        ""
+    ).toLowerCase();
+
+    const userAgent = navigator.userAgent.toLowerCase();
+
+    if (
+        /iphone|ipad|ipod|android/.test(userAgent) ||
+        (
+            platform.includes("mac") &&
+            navigator.maxTouchPoints > 1
+        )
+    ) {
+
+        return "unknown";
+
+    }
+
+    if (platform.includes("win")) {
+
+        return "windows";
+
+    }
+
+    if (platform.includes("mac")) {
+
+        return "macos";
+
+    }
+
+    if (platform.includes("linux")) {
+
+        return "linux";
+
+    }
+
+    return "unknown";
+
+}
+
+const currentOS = detectOperatingSystem();
+
+
+// ==========================================
+// PLATFORM RECOMMENDATION
+// ==========================================
+
+function highlightCurrentPlatform() {
+
+    if (
+        currentOS !== "windows" &&
+        currentOS !== "macos"
+    ) {
+
+        return;
+
+    }
+
+    const platformButtons = document.querySelectorAll(
+        `[data-platform="${currentOS}"]`
+    );
+
+    platformButtons.forEach(button => {
+
+        button.classList.add(
+            "current-platform"
+        );
+
+        const card = button.closest(
+            ".platform-card"
+        );
+
+        if (card) {
+
+            card.classList.add(
+                "recommended-platform"
+            );
+
+        }
+
+    });
+
+}
+
+highlightCurrentPlatform();
 
 
 // ==========================================
 // DEVFORGE DOWNLOAD SYSTEM
 // ==========================================
 
-let downloadLocked = false;
+const downloadLocks = {
 
-function downloadDevForge(event) {
+    windows: false,
+
+    macos: false
+
+};
+
+function downloadDevForge(platform, event) {
 
     if (event) {
 
@@ -428,37 +620,53 @@ function downloadDevForge(event) {
 
     }
 
-    if (downloadLocked) {
+    const release = RELEASE[platform];
 
-        return;
-
-    }
-
-    if (!RELEASE.downloadURL.trim()) {
+    if (
+        !release ||
+        !release.downloadURL ||
+        !release.downloadURL.trim()
+    ) {
 
         showToast(
-            "DevForge indirme paketi henüz yayınlanmadı."
+            "Bu platform için indirme paketi bulunamadı."
         );
 
         return;
 
     }
 
-    downloadLocked = true;
+    if (downloadLocks[platform]) {
+
+        return;
+
+    }
+
+    downloadLocks[platform] = true;
 
     const link = document.createElement("a");
 
-    link.href = RELEASE.downloadURL;
+    link.href = release.downloadURL;
 
-    link.download = RELEASE.fileName;
+    link.download = release.fileName;
 
     link.rel = "noopener noreferrer";
 
     document.body.appendChild(link);
 
-    showToast(
-        `DevForge ${RELEASE.version} indirme isteği gönderildi.`
-    );
+    if (platform === "macos") {
+
+        showToast(
+            `DevForge ${RELEASE.version} macOS ARM64 Beta indirme isteği gönderildi.`
+        );
+
+    } else {
+
+        showToast(
+            `DevForge ${RELEASE.version} Windows x64 indirme isteği gönderildi.`
+        );
+
+    }
 
     link.click();
 
@@ -466,7 +674,7 @@ function downloadDevForge(event) {
 
     setTimeout(() => {
 
-        downloadLocked = false;
+        downloadLocks[platform] = false;
 
     }, 2000);
 
@@ -474,21 +682,93 @@ function downloadDevForge(event) {
 
 
 // ==========================================
-// CONNECT ALL DOWNLOAD BUTTONS
+// CONNECT PLATFORM DOWNLOAD BUTTONS
 // ==========================================
 
 const downloadButtons = document.querySelectorAll(
-    "#downloadButton, .hero-actions .primary-button, .nav-download"
+    '[data-platform="windows"], [data-platform="macos"]'
 );
 
 downloadButtons.forEach(button => {
 
-    button.addEventListener(
-        "click",
-        downloadDevForge
-    );
+    const platform = button.dataset.platform;
+
+    const release = RELEASE[platform];
+
+    if (!release) {
+
+        return;
+
+    }
+
+    if (button.tagName === "A") {
+
+        button.href = release.downloadURL;
+
+    }
+
+    button.addEventListener("click", event => {
+
+        if (
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey
+        ) {
+
+            return;
+
+        }
+
+        downloadDevForge(
+            platform,
+            event
+        );
+
+    });
 
 });
+
+
+// ==========================================
+// NAVBAR DOWNLOAD BUTTON
+// ==========================================
+
+const navDownload = document.querySelector(
+    ".nav-download"
+);
+
+if (navDownload) {
+
+    navDownload.addEventListener("click", event => {
+
+        const downloadSection = document.getElementById(
+            "download"
+        );
+
+        if (!downloadSection) {
+
+            return;
+
+        }
+
+        event.preventDefault();
+
+        closeMenu();
+
+        downloadSection.scrollIntoView({
+
+            behavior: reducedMotion
+                ? "auto"
+                : "smooth",
+
+            block: "start"
+
+        });
+
+    });
+
+}
 
 
 // ==========================================
@@ -523,8 +803,14 @@ document.addEventListener("selectstart", event => {
 // FOOTER YEAR
 // ==========================================
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+
+    yearElement.textContent =
+        new Date().getFullYear();
+
+}
 
 
 // ==========================================
@@ -532,9 +818,12 @@ document.getElementById("year").textContent =
 // ==========================================
 
 console.log(
+
     `%c DevForge ${RELEASE.version} `,
+
     "background:#9872f5;color:#100b1a;" +
     "font-size:18px;font-weight:bold;padding:8px;"
+
 );
 
 console.log(
@@ -547,6 +836,20 @@ console.log(
 );
 
 console.log(
-    "Download:",
-    RELEASE.downloadURL
+    "Detected OS:",
+    currentOS
+);
+
+console.log(
+    "Windows Download:",
+    RELEASE.windows.downloadURL
+);
+
+console.log(
+    "macOS Download:",
+    RELEASE.macos.downloadURL
+);
+
+console.log(
+    "macOS Release Channel: Beta"
 );
